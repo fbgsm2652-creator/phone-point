@@ -1,0 +1,135 @@
+/* Phone Point - Saint-Quentin - feuille de style principale */
+:root{
+  --brand:#0a66c2;
+  --brand-dark:#064a8f;
+  --ink:#15202b;
+  --muted:#5b6b79;
+  --bg:#ffffff;
+  --bg-alt:#f4f7fa;
+  --border:#e2e8ef;
+  --radius:10px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.6;
+}
+a{color:var(--brand);text-decoration:none;}
+a:hover{text-decoration:underline;}
+img{max-width:100%;display:block;}
+.container{max-width:1100px;margin:0 auto;padding:0 20px;}
+
+/* Header */
+header.site-header{
+  background:#fff;
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:50;
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 20px;max-width:1100px;margin:0 auto;gap:16px;flex-wrap:wrap;
+}
+.logo{font-size:1.4rem;font-weight:800;color:var(--ink);letter-spacing:-0.5px;}
+.logo span{color:var(--brand);}
+nav.main-nav ul{list-style:none;display:flex;gap:18px;margin:0;padding:0;flex-wrap:wrap;}
+nav.main-nav a{color:var(--ink);font-weight:600;font-size:0.95rem;}
+.header-cta{
+  background:var(--brand);color:#fff;padding:9px 16px;border-radius:999px;
+  font-weight:700;font-size:0.9rem;white-space:nowrap;
+}
+.header-cta:hover{background:var(--brand-dark);color:#fff;text-decoration:none;}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,var(--bg-alt),#fff);padding:52px 0 44px;border-bottom:1px solid var(--border);}
+.hero h1{font-size:2rem;margin:0 0 14px;max-width:820px;}
+.hero p.lead{font-size:1.1rem;color:var(--muted);max-width:680px;margin:0 0 22px;}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;}
+.btn{
+  display:inline-block;padding:12px 22px;border-radius:999px;font-weight:700;
+  border:2px solid var(--brand);
+}
+.btn-primary{background:var(--brand);color:#fff;border-color:var(--brand);}
+.btn-primary:hover{background:var(--brand-dark);border-color:var(--brand-dark);color:#fff;text-decoration:none;}
+.btn-outline{background:transparent;color:var(--brand);}
+.btn-outline:hover{background:var(--brand);color:#fff;text-decoration:none;}
+
+/* Breadcrumb */
+.breadcrumb{font-size:0.85rem;color:var(--muted);margin:16px 0;}
+.breadcrumb a{color:var(--muted);}
+
+/* Sections */
+main{padding:36px 0 56px;}
+section{margin-bottom:40px;}
+h2{font-size:1.5rem;margin:0 0 16px;}
+h3{font-size:1.15rem;margin:0 0 8px;}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;}
+.card{
+  background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius);
+  padding:20px;
+}
+.card h3{margin-top:0;}
+.card a.card-link{font-weight:700;}
+
+.badge-row{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.badge{background:var(--bg-alt);border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-size:0.85rem;color:var(--muted);}
+
+table{width:100%;border-collapse:collapse;margin:18px 0;}
+table caption{text-align:left;font-weight:700;margin-bottom:8px;}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);}
+th{background:var(--bg-alt);}
+
+.faq-item{border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin-bottom:12px;background:#fff;}
+.faq-item h3{margin:0 0 6px;font-size:1.05rem;}
+.faq-item p{margin:0;color:var(--muted);}
+
+.cta-band{
+  background:var(--brand);color:#fff;border-radius:var(--radius);
+  padding:30px;text-align:center;
+}
+.cta-band h2{color:#fff;}
+.cta-band .btn-primary{background:#fff;color:var(--brand);border-color:#fff;}
+.cta-band .btn-primary:hover{background:var(--bg-alt);}
+
+/* NAP box */
+.nap-box{
+  background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius);
+  padding:22px;
+}
+.nap-box h3{margin-top:0;}
+.nap-box ul{list-style:none;margin:0;padding:0;}
+.nap-box li{margin-bottom:8px;}
+
+/* Form */
+form.contact-form{display:grid;gap:14px;max-width:560px;}
+form.contact-form label{font-weight:600;font-size:0.9rem;display:block;margin-bottom:6px;}
+form.contact-form input,form.contact-form textarea{
+  width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:8px;font:inherit;
+}
+form.contact-form .consent{display:flex;gap:8px;align-items:flex-start;font-size:0.88rem;color:var(--muted);}
+form.contact-form .hp{position:absolute;left:-9999px;}
+.form-msg{font-weight:600;margin-top:10px;}
+.form-msg.ok{color:#15803d;}
+.form-msg.err{color:#b91c1c;}
+
+/* Footer */
+footer.site-footer{
+  background:#0f1b27;color:#c4d0db;padding:42px 0 24px;margin-top:40px;
+}
+footer.site-footer a{color:#fff;}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-bottom:24px;}
+.footer-grid h4{color:#fff;margin:0 0 10px;font-size:0.95rem;}
+.footer-grid ul{list-style:none;margin:0;padding:0;}
+.footer-grid li{margin-bottom:8px;font-size:0.92rem;}
+.footer-bottom{border-top:1px solid #243444;padding-top:18px;font-size:0.82rem;color:#8ea0b0;}
+.transparency-note{
+  background:#152433;border:1px solid #243444;border-radius:8px;padding:14px 16px;
+  font-size:0.82rem;color:#9fb2c2;margin-bottom:20px;
+}
+
+@media (max-width:640px){
+  nav.main-nav ul{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px;}
+  .hero h1{font-size:1.5rem;}
+}

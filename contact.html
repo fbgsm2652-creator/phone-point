@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Phone Point – Atelier de réparation à Saint-Quentin</title>
+<meta name="description" content="Contactez Phone Point, atelier de réparation de smartphones et tablettes à Saint-Quentin : adresse, téléphone, horaires et formulaire de contact.">
+<link rel="canonical" href="https://www.phone-point.pro/contact.html">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="logo">Phone<span>Point</span></a>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="/">Accueil</a></li>
+        <li><a href="/reparation-iphone-saint-quentin.html">Réparation iPhone</a></li>
+        <li><a href="/reparation-micro-soudure-saint-quentin.html">Micro-soudure</a></li>
+        <li><a href="/reparation-smartphones-huawei-saint-quentin.html">Réparation Huawei</a></li>
+        <li><a href="/smartphones-saint-quentin.html">Smartphones</a></li>
+        <li><a href="/tablettes-tactiles.html">Tablettes</a></li>
+        <li><a href="/pieces-reparation-smartphones.html">Pièces détachées</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="tel:+33984066128" class="header-cta">09 84 06 61 28</a>
+  </div>
+</header>
+
+<main class="container">
+  <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="/">Accueil</a> &rsaquo; Contact</nav>
+  <h1>Contact Phone Point Saint-Quentin</h1>
+
+<section>
+  <div class="card-grid">
+    <div class="nap-box">
+      <h3>Phone Point</h3>
+      <ul>
+        <li>23 Place de l'Hôtel de Ville, 02100 Saint-Quentin</li>
+        <li>Téléphone : <a href="tel:+33984066128">09 84 06 61 28</a></li>
+        <li>WhatsApp : <a href="tel:+33605749327">06 05 74 93 27</a></li>
+        <li>E-mail : <a href="mailto:phonepointpro@gmail.com">phonepointpro@gmail.com</a></li>
+        <li>Mardi, jeudi, samedi : 9h30-12h / 14h30-19h</li>
+        <li>Vendredi : 9h30-12h / 15h-19h</li>
+        <li>Fermé lundi, mercredi et dimanche</li>
+      </ul>
+      <p>Des fermetures ponctuelles sont possibles : n'hésitez pas à appeler avant de vous déplacer.</p>
+    </div>
+    <div>
+      <h3>Nous écrire</h3>
+      <form class="contact-form" id="contact-form" method="post" action="/api/contact">
+        <input type="text" name="site" class="hp" tabindex="-1" autocomplete="off">
+        <div>
+          <label for="name">Nom</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div>
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+        </div>
+        <label class="consent">
+          <input type="checkbox" name="consent" required>
+          J'accepte que ces informations soient utilisées pour me recontacter au sujet de ma demande.
+        </label>
+        <button type="submit" class="btn btn-primary">Envoyer</button>
+        <div class="form-msg" id="form-msg"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Accès à l'atelier</h2>
+  <p>Phone Point se situe au 23 Place de l'Hôtel de Ville, en plein centre-ville de Saint-Quentin (Aisne), facilement accessible depuis Amiens, Noyon et Laon.</p>
+</section>
+
+<script>
+document.getElementById('contact-form').addEventListener('submit', async function(e){
+  e.preventDefault();
+  var form = e.target;
+  var msg = document.getElementById('form-msg');
+  var data = Object.fromEntries(new FormData(form).entries());
+  msg.textContent = 'Envoi en cours...';
+  msg.className = 'form-msg';
+  try {
+    var res = await fetch('/api/contact', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(data)
+    });
+    var json = await res.json();
+    if (json.ok) {
+      msg.textContent = 'Message envoyé, nous vous répondons au plus vite.';
+      msg.className = 'form-msg ok';
+      form.reset();
+    } else {
+      msg.textContent = "Une erreur est survenue, vous pouvez nous appeler directement.";
+      msg.className = 'form-msg err';
+    }
+  } catch (err) {
+    msg.textContent = "Une erreur est survenue, vous pouvez nous appeler directement.";
+    msg.className = 'form-msg err';
+  }
+});
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="transparency-note">
+      Phone Point est un atelier indépendant basé à Saint-Quentin. Les informations de ce site (adresse, horaires, services) sont tenues à jour par l'équipe de la boutique.
+    </div>
+    <div class="footer-grid">
+      <div>
+        <h4>Phone Point</h4>
+        <ul>
+          <li>23 Place de l'Hôtel de Ville</li>
+          <li>02100 Saint-Quentin</li>
+          <li><a href="tel:+33984066128">09 84 06 61 28</a></li>
+          <li><a href="mailto:phonepointpro@gmail.com">phonepointpro@gmail.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Nos services</h4>
+        <ul>
+          <li><a href="/reparation-iphone-saint-quentin.html">Réparation iPhone</a></li>
+          <li><a href="/reparation-micro-soudure-saint-quentin.html">Micro-soudure</a></li>
+          <li><a href="/reparation-smartphones-huawei-saint-quentin.html">Réparation Huawei</a></li>
+          <li><a href="/tablettes-tactiles.html">Tablettes tactiles</a></li>
+          <li><a href="/pieces-reparation-smartphones.html">Pièces détachées</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Informations</h4>
+        <ul>
+          <li><a href="/engagements-phone-point.html">Nos engagements</a></li>
+          <li><a href="/mentions-legales.html">Mentions légales</a></li>
+          <li><a href="/plan-du-site.html">Plan du site</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Horaires</h4>
+        <ul>
+          <li>Mardi, jeudi, samedi : 9h30-12h / 14h30-19h</li>
+          <li>Vendredi : 9h30-12h / 15h-19h</li>
+          <li>Fermé lundi, mercredi et dimanche</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      Copyright 2017 - 2026 Phone Point, Saint-Quentin - Tous droits réservés
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
